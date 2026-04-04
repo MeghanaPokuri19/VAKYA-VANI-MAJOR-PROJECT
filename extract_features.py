@@ -10,6 +10,7 @@ import os
 import csv
 import cv2
 import numpy as np
+import mediapipe as mp
 
 # ─── MediaPipe new API ────────────────────────────────────────────────────────
 from mediapipe.tasks import python as mp_python
@@ -125,7 +126,6 @@ def run_extraction():
                     img_rgb = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB)
 
                     # New API: wrap in MediaPipe Image object
-                    import mediapipe as mp
                     mp_image = mp.Image(
                         image_format=mp.ImageFormat.SRGB,
                         data=img_rgb

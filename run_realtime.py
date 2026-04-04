@@ -140,7 +140,6 @@ def run_realtime():
                     cx, cy = int(lm.x * w), int(lm.y * h)
                     cv2.circle(frame, (cx, cy), 4, (0, 255, 128), -1)
 
-                # Draw connections
                 # Draw connections (hardcoded for new MediaPipe API)
                 connections = [
                     (0,1),(1,2),(2,3),(3,4),
