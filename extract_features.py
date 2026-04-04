@@ -6,7 +6,26 @@ Dependencies:
     pip install mediapipe opencv-python numpy pandas
 """
 
+# Suppress TensorFlow and MediaPipe warnings
 import os
+os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'  # Suppress TF logging
+os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'  # Suppress oneDNN warnings
+import warnings
+warnings.filterwarnings('ignore', category=UserWarning)
+warnings.filterwarnings('ignore', category=FutureWarning)
+
+import sys
+import logging
+logging.getLogger('tensorflow').setLevel(logging.ERROR)
+logging.getLogger('mediapipe').setLevel(logging.ERROR)
+
+# Suppress absl logging (used by MediaPipe)
+try:
+    import absl.logging
+    absl.logging.set_verbosity(absl.logging.ERROR)
+except ImportError:
+    pass
+
 import csv
 import cv2
 import numpy as np

@@ -1,15 +1,34 @@
 """
 main.py — Vakya Vani: ISL Alphabet Recognition System
 
-A simple menu‑driven entry point that lets you run each stage of the
+A simple menu-driven entry point that lets you run each stage of the
 pipeline:
     1. Feature extraction  (extract_features.py)
     2. Model training      (train_model.py)
-    3. Real‑time detection  (run_realtime.py)
+    3. Real-time detection  (run_realtime.py)
 
 Dependencies:
     pip install mediapipe opencv-python numpy pandas scikit-learn matplotlib seaborn pyttsx3
 """
+
+# Suppress TensorFlow and MediaPipe warnings BEFORE importing anything else
+import os
+os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
+os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'
+import warnings
+warnings.filterwarnings('ignore', category=UserWarning)
+warnings.filterwarnings('ignore', category=FutureWarning)
+
+import logging
+logging.getLogger('tensorflow').setLevel(logging.ERROR)
+logging.getLogger('mediapipe').setLevel(logging.ERROR)
+
+# Suppress absl logging (used by MediaPipe internally)
+try:
+    import absl.logging
+    absl.logging.set_verbosity(absl.logging.ERROR)
+except ImportError:
+    pass
 
 import sys
 
